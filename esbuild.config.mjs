@@ -5,10 +5,12 @@ import { copyFileSync, mkdirSync } from "fs";
 import { resolve } from "path";
 
 // Output goes directly to your dev vault's plugin folder.
-// The obsidian-hot-reload plugin watches for changes to main.js here and
-// reloads the plugin automatically — no manual toggling needed.
-const VAULT_PLUGIN_DIR =
-  "/Users/zhiyeeteh/Library/Mobile Documents/iCloud~md~obsidian/Documents/FYP/.obsidian/plugins/vault-pulse";
+// Override the target vault by setting the VAULT env variable:
+//   VAULT="/path/to/other-vault" npm run dev
+const DEFAULT_VAULT =
+  "/Users/zhiyeeteh/Library/Mobile Documents/iCloud~md~obsidian/Documents/FYP";
+const vaultRoot = process.env.VAULT ?? DEFAULT_VAULT;
+const VAULT_PLUGIN_DIR = resolve(vaultRoot, ".obsidian/plugins/vault-pulse");
 
 const prod = process.argv[2] === "production";
 
